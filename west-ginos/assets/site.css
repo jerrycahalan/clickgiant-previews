@@ -153,6 +153,7 @@ nav.primary a:hover{color:#fff}
 .badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .gbadge{display:flex;align-items:center;gap:12px;background:rgba(10,24,38,.6);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:10px 14px}
 .gbadge .g img{display:block;width:20px;height:20px}
+.gbadge .g.sm{font-size:12px;letter-spacing:-.02em}
 .gbadge .g{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 17px var(--f-body);color:#4285f4}
 .gbadge b{font:800 22px/1 var(--f-display);display:block}
 .gbadge .stars{color:#f5b400;letter-spacing:1px;font-size:13px}
