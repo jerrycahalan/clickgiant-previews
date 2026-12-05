@@ -58,7 +58,7 @@ Preview base: https://mockups.clickgiant.com/west-ginos/
 | Page | Path | Status | Needs |
 |---|---|---|---|
 | Meet Our Team | `meet-our-team/` | blocked | Staff names, titles, photos |
-| Reviews | `reviews/` | blocked | Trent OK'd using Google reviews (first names or initials only) 2026-11-30. Needs the review text: ClickGiant to export reviews from both Google Business Profiles. Do not copy reviews from public Google pages. |
+| Reviews | `reviews/` | wordpress | Source: the 9 reviews already on the live site's https://wglawoffice.com/reviews/ page (Beth B., Janie B., Judy J., Kristin P., Michelle K., Alicia D., Cody G., Tim M., Logan G.). Trent OK'd using them 2026-11-30. No mockup page: build it directly in the new WordPress site, copying the text from the live page's content. Add the 'past results don't guarantee' disclaimer near Tim M.'s settlement review. |
 
 ## Rules for new pages
 - Follow `CLAUDE.md`. Use the Car Accidents layout for injury pages and the bio/Why Choose Us styles where they fit. Add each page to `PAGES` in `build.py`, and replace the matching `href="#"` links in the header, footer and homepage.
@@ -169,3 +169,4 @@ Preview base: https://mockups.clickgiant.com/west-ginos/
 - 2026-12-04 (scheduled run, 3rd today): No client messages since Jerry's 2026-11-30 20:24 UTC final-approval reply (latest in the thread is Jerry's). No `todo` batches; no `built` pages; nothing built. No draft written. Meet Our Team and Reviews still blocked.
 - 2026-12-04 (scheduled run, 4th today): No client messages since Jerry's 2026-11-30 20:24 UTC final-approval reply (latest in the thread is Jerry's). No `todo` batches; no `built` pages; nothing built. No draft written. Meet Our Team and Reviews still blocked.
 - 2026-12-04 (scheduled run, 5th today): No client messages in the last 4 days (latest in the thread is Jerry's 2026-11-30 20:24 UTC reply). No `todo` batches; no `built` pages; nothing built. No draft written. Meet Our Team and Reviews still blocked.
+- 2026-12-05 (Jerry chat): Reviews will come from the existing /reviews/ page on the live site (9 reviews). Build in WordPress, not as a mockup. Staging requested from Danny (Enfold + child theme, usual plugins, PHP 8.2+, password protected); WordPress build starts once it's connected through WPVibe. Before launch, replace the 28 'Example: photo shoot' frames with existing photos, licensed stock or no image, then swap in Amy's photos as they arrive.
