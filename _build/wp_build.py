@@ -159,6 +159,77 @@ add_filter( 'user_can_richedit', function ( $can ) {
 	}
 	return $can;
 } );
+
+/*
+ * Page importer: POST /wp-json/wg/v1/import (administrators only).
+ * Pulls _build/wp/pages.json and the page bodies from the clickgiant-previews repo on GitHub
+ * and creates or updates each page with the new-design template. Body: {"slugs":["home",...]} (optional).
+ * Remove this block at launch.
+ */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'wg/v1', '/import', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_options' );
+		},
+		'callback'            => function ( WP_REST_Request $req ) {
+			$base = 'https://raw.githubusercontent.com/jerrycahalan/clickgiant-previews/main/_build/wp/';
+			$res  = wp_remote_get( $base . 'pages.json?' . time(), array( 'timeout' => 20 ) );
+			$list = json_decode( wp_remote_retrieve_body( $res ), true );
+			if ( ! is_array( $list ) ) {
+				return new WP_Error( 'wg_fetch', 'Could not read pages.json' );
+			}
+			$only = (array) $req->get_param( 'slugs' );
+			$done = array();
+			foreach ( $list as $p ) {
+				if ( $only && ! in_array( $p['slug'], $only, true ) ) {
+					continue;
+				}
+				$parent_id = 0;
+				if ( $p['parent'] ) {
+					$parent = get_page_by_path( $p['parent'] );
+					if ( ! $parent ) {
+						$parent_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => ucwords( $p['parent'] ), 'post_name' => $p['parent'] ) );
+					} else {
+						$parent_id = $parent->ID;
+					}
+				}
+				$body = wp_remote_retrieve_body( wp_remote_get( $base . $p['file'] . '?' . time(), array( 'timeout' => 20 ) ) );
+				if ( '' === $body ) {
+					$done[ $p['slug'] ] = 'fetch failed';
+					continue;
+				}
+				$path     = $p['parent'] ? $p['parent'] . '/' . $p['slug'] : $p['slug'];
+				$existing = get_page_by_path( $path );
+				$data     = array(
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_title'   => $p['title'],
+					'post_name'    => $p['slug'],
+					'post_parent'  => $parent_id,
+					'post_content' => wp_slash( $body ),
+				);
+				if ( $existing ) {
+					$data['ID'] = $existing->ID;
+					$id         = wp_update_post( $data, true );
+				} else {
+					$id = wp_insert_post( $data, true );
+				}
+				if ( is_wp_error( $id ) ) {
+					$done[ $p['slug'] ] = $id->get_error_message();
+					continue;
+				}
+				update_post_meta( $id, '_wp_page_template', 'template-wg.php' );
+				if ( 'home' === $p['slug'] ) {
+					update_option( 'show_on_front', 'page' );
+					update_option( 'page_on_front', $id );
+				}
+				$done[ $p['slug'] ] = $id;
+			}
+			return $done;
+		},
+	) );
+} );
 ''')
 
 # ---- pages
