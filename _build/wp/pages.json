@@ -1,0 +1,212 @@
+[
+ {
+  "slug": "home",
+  "parent": "",
+  "title": "Home",
+  "file": "pages/home.html"
+ },
+ {
+  "slug": "car-accidents",
+  "parent": "",
+  "title": "Car Accident Lawyers",
+  "file": "pages/car-accidents.html"
+ },
+ {
+  "slug": "truck-accidents",
+  "parent": "",
+  "title": "Truck Accident Lawyers",
+  "file": "pages/truck-accidents.html"
+ },
+ {
+  "slug": "dog-bites",
+  "parent": "",
+  "title": "Dog Bite Lawyers",
+  "file": "pages/dog-bites.html"
+ },
+ {
+  "slug": "slip-trip-fall",
+  "parent": "",
+  "title": "Slip, Trip & Fall Lawyers",
+  "file": "pages/slip-trip-fall.html"
+ },
+ {
+  "slug": "traffic-criminal",
+  "parent": "",
+  "title": "Traffic & Criminal Defense",
+  "file": "pages/traffic-criminal.html"
+ },
+ {
+  "slug": "estate-planning",
+  "parent": "",
+  "title": "Estate Planning",
+  "file": "pages/estate-planning.html"
+ },
+ {
+  "slug": "probate",
+  "parent": "",
+  "title": "Probate",
+  "file": "pages/probate.html"
+ },
+ {
+  "slug": "why-choose-us",
+  "parent": "",
+  "title": "Why Choose Us",
+  "file": "pages/why-choose-us.html"
+ },
+ {
+  "slug": "trent-west",
+  "parent": "attorneys",
+  "title": "Trent S. West",
+  "file": "pages/trent-west.html"
+ },
+ {
+  "slug": "michael-ginos",
+  "parent": "attorneys",
+  "title": "Michael G. Ginos",
+  "file": "pages/michael-ginos.html"
+ },
+ {
+  "slug": "contact",
+  "parent": "",
+  "title": "Contact Us",
+  "file": "pages/contact.html"
+ },
+ {
+  "slug": "attorney-referrals",
+  "parent": "",
+  "title": "Attorney Referrals",
+  "file": "pages/attorney-referrals.html"
+ },
+ {
+  "slug": "workers-compensation",
+  "parent": "",
+  "title": "Workers' Compensation Lawyers",
+  "file": "pages/workers-compensation.html"
+ },
+ {
+  "slug": "mesothelioma",
+  "parent": "",
+  "title": "Mesothelioma Lawyers",
+  "file": "pages/mesothelioma.html"
+ },
+ {
+  "slug": "nursing-home-abuse",
+  "parent": "",
+  "title": "Nursing Home Abuse Lawyers",
+  "file": "pages/nursing-home-abuse.html"
+ },
+ {
+  "slug": "product-liability",
+  "parent": "",
+  "title": "Product Liability Lawyers",
+  "file": "pages/product-liability.html"
+ },
+ {
+  "slug": "motorcycle-accidents",
+  "parent": "",
+  "title": "Motorcycle Accident Lawyers",
+  "file": "pages/motorcycle-accidents.html"
+ },
+ {
+  "slug": "pedestrian-accidents",
+  "parent": "",
+  "title": "Pedestrian Accident Lawyers",
+  "file": "pages/pedestrian-accidents.html"
+ },
+ {
+  "slug": "wrongful-death",
+  "parent": "",
+  "title": "Wrongful Death Lawyers",
+  "file": "pages/wrongful-death.html"
+ },
+ {
+  "slug": "catastrophic-injury",
+  "parent": "",
+  "title": "Catastrophic Injury Lawyers",
+  "file": "pages/catastrophic-injury.html"
+ },
+ {
+  "slug": "boating-accidents",
+  "parent": "",
+  "title": "Boating Accident Lawyers",
+  "file": "pages/boating-accidents.html"
+ },
+ {
+  "slug": "dram-shop",
+  "parent": "",
+  "title": "Dram Shop Lawyers",
+  "file": "pages/dram-shop.html"
+ },
+ {
+  "slug": "litchfield-il",
+  "parent": "",
+  "title": "Litchfield Personal Injury Lawyers",
+  "file": "pages/litchfield-il.html"
+ },
+ {
+  "slug": "nokomis-il",
+  "parent": "",
+  "title": "Nokomis Personal Injury Lawyers",
+  "file": "pages/nokomis-il.html"
+ },
+ {
+  "slug": "hillsboro-il",
+  "parent": "",
+  "title": "Hillsboro Personal Injury Lawyers",
+  "file": "pages/hillsboro-il.html"
+ },
+ {
+  "slug": "carlinville-il",
+  "parent": "",
+  "title": "Carlinville Personal Injury Lawyers",
+  "file": "pages/carlinville-il.html"
+ },
+ {
+  "slug": "springfield-il",
+  "parent": "",
+  "title": "Springfield Personal Injury Lawyers",
+  "file": "pages/springfield-il.html"
+ },
+ {
+  "slug": "edwardsville-il",
+  "parent": "",
+  "title": "Edwardsville Personal Injury Lawyers",
+  "file": "pages/edwardsville-il.html"
+ },
+ {
+  "slug": "taylorville-il",
+  "parent": "",
+  "title": "Taylorville Personal Injury Lawyers",
+  "file": "pages/taylorville-il.html"
+ },
+ {
+  "slug": "vandalia-il",
+  "parent": "",
+  "title": "Vandalia Personal Injury Lawyers",
+  "file": "pages/vandalia-il.html"
+ },
+ {
+  "slug": "effingham-il",
+  "parent": "",
+  "title": "Effingham Personal Injury Lawyers",
+  "file": "pages/effingham-il.html"
+ },
+ {
+  "slug": "greenville-il",
+  "parent": "",
+  "title": "Greenville Personal Injury Lawyers",
+  "file": "pages/greenville-il.html"
+ },
+ {
+  "slug": "staunton-il",
+  "parent": "",
+  "title": "Staunton Personal Injury Lawyers",
+  "file": "pages/staunton-il.html"
+ },
+ {
+  "slug": "mt-olive-il",
+  "parent": "",
+  "title": "Mt. Olive Personal Injury Lawyers",
+  "file": "pages/mt-olive-il.html"
+ }
+]

@@ -1,0 +1,17 @@
+<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( get_stylesheet_directory_uri() . '/wg/img/' ); ?>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><img src="<?php echo $wg_img; ?>logo-white.svg" alt="Law Offices of West &amp; Ginos, LLC" style="height:52px;width:auto;margin-bottom:14px"><p>Personal injury lawyers with offices in Litchfield and Nokomis, representing injured people throughout Illinois.</p></div>
+    <div><h4>Injury cases</h4><ul><li><a href="<?php echo $wg_root; ?>car-accidents/">Car accidents</a></li><li><a href="<?php echo $wg_root; ?>truck-accidents/">Truck accidents</a></li><li><a href="<?php echo $wg_root; ?>motorcycle-accidents/">Motorcycle accidents</a></li><li><a href="<?php echo $wg_root; ?>dog-bites/">Dog bites</a></li><li><a href="<?php echo $wg_root; ?>slip-trip-fall/">Slip &amp; fall</a></li><li><a href="<?php echo $wg_root; ?>pedestrian-accidents/">Pedestrian accidents</a></li><li><a href="<?php echo $wg_root; ?>wrongful-death/">Wrongful death</a></li><li><a href="<?php echo $wg_root; ?>catastrophic-injury/">Catastrophic injury</a></li><li><a href="<?php echo $wg_root; ?>boating-accidents/">Boating accidents</a></li><li><a href="<?php echo $wg_root; ?>dram-shop/">Dram shop</a></li><li><a href="<?php echo $wg_root; ?>workers-compensation/">Workers' comp</a></li><li><a href="<?php echo $wg_root; ?>mesothelioma/">Mesothelioma</a></li><li><a href="<?php echo $wg_root; ?>nursing-home-abuse/">Nursing home abuse</a></li><li><a href="<?php echo $wg_root; ?>product-liability/">Product liability</a></li></ul></div>
+    <div><h4>Other legal help</h4><ul><li><a href="<?php echo $wg_root; ?>traffic-criminal/">Traffic &amp; criminal defense</a></li><li><a href="<?php echo $wg_root; ?>estate-planning/">Estate planning</a></li><li><a href="<?php echo $wg_root; ?>probate/">Probate</a></li></ul><h4 style="margin-top:22px">Firm</h4><ul><li><a href="<?php echo $wg_root; ?>why-choose-us/">Why choose us</a></li><li><a href="<?php echo $wg_root; ?>attorneys/trent-west/">Trent S. West</a></li><li><a href="<?php echo $wg_root; ?>attorneys/michael-ginos/">Michael G. Ginos</a></li><li><a href="#">Meet our team</a></li><li><a href="<?php echo $wg_root; ?>#results">Results</a></li><li><a href="<?php echo $wg_root; ?>attorney-referrals/">Attorney referrals</a></li><li><a href="<?php echo $wg_root; ?>reviews/">Reviews</a></li><li><a href="https://secure.lawpay.com/pages/wglawoffice/operating" target="_blank" rel="noopener">Pay My Bill</a></li></ul></div>
+    <div><h4>Call us</h4><ul><li><a href="<?php echo $wg_root; ?>litchfield-il/">Litchfield</a> (217) 324-7777</li><li><a href="<?php echo $wg_root; ?>nokomis-il/">Nokomis</a> (217) 563-7777</li><li><a href="<?php echo $wg_root; ?>#areas">Areas we serve</a></li><li><a href="<?php echo $wg_root; ?>contact/">Contact us &amp; office hours</a></li><li><a href="#">Facebook</a> · <a href="#">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Law Offices of West &amp; Ginos, LLC · Attorney advertising. Past results don't guarantee future outcomes.</span><span>Privacy · Disclaimer · Sitemap</span></div>
+</div></footer>
+
+<div class="callbar"><a href="tel:+12173247777">Call Litchfield<small>(217) 324-7777</small></a><a href="tel:+12175637777">Call Nokomis<small>(217) 563-7777</small></a></div>
+
+</div><!-- .site -->
+<?php wp_footer(); ?>
+</body>
+</html>
