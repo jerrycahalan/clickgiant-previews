@@ -1,4 +1,4 @@
-<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( get_stylesheet_directory_uri() . '/wg/img/' ); ?>
+<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( WG_SITE_URL . 'assets/img/' ); ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

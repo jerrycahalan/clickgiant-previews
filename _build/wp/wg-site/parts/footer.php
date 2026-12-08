@@ -1,4 +1,4 @@
-<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( get_stylesheet_directory_uri() . '/wg/img/' ); ?>
+<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( WG_SITE_URL . 'assets/img/' ); ?>
 <footer class="site-foot"><div class="wrap">
   <div class="foot-grid">
     <div><img src="<?php echo $wg_img; ?>logo-white.svg" alt="Law Offices of West &amp; Ginos, LLC" style="height:52px;width:auto;margin-bottom:14px"><p>Personal injury lawyers with offices in Litchfield and Nokomis, representing injured people throughout Illinois.</p></div>
