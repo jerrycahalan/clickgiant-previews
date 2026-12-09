@@ -610,5 +610,4 @@ div.case:hover{transform:none;border-color:var(--line)}
 
 /* ---- WordPress overrides (wp_build.py) ---- */
 body.wg{background:var(--white)}
-body.wg.admin-bar .mnav{top:auto}
 .wg .site img{max-width:100%}

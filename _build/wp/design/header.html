@@ -1,13 +1,3 @@
-<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( WG_SITE_URL . 'assets/img/' ); ?>
-<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-<meta charset="<?php bloginfo( 'charset' ); ?>">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<?php wp_head(); ?>
-</head>
-<body <?php body_class( 'wg' ); ?>>
-<?php wp_body_open(); ?>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="two" viewBox="0 0 400 300"><g fill="#0b1520" fill-opacity=".72"><circle cx="135" cy="92" r="34"/><path d="M60 300c0-80 30-150 75-150s75 70 75 150z"/><circle cx="268" cy="112" r="32"/><path d="M196 300c0-72 30-136 72-136s72 64 72 136z"/></g></symbol>
@@ -32,29 +22,29 @@
 <div class="site">
 <!-- ========== HEADER ========== -->
 <div class="topbar"><div class="wrap">
-  <div><strong>Litchfield</strong> (217) 324-7777 &nbsp;|&nbsp; <strong>Nokomis</strong> (217) 563-7777<a class="espanol" href="<?php echo $wg_root; ?>#attorneys" lang="es">Se habla español</a></div>
+  <div><strong>Litchfield</strong> (217) 324-7777 &nbsp;|&nbsp; <strong>Nokomis</strong> (217) 563-7777<a class="espanol" href="{{ROOT}}#attorneys" lang="es">Se habla español</a></div>
   <div class="topbar-right"><span class="promise">Phones answered 24/7 &nbsp;·&nbsp; Calls returned the same business day</span><a class="paybill" href="https://secure.lawpay.com/pages/wglawoffice/operating" target="_blank" rel="noopener">Pay My Bill</a></div>
 </div></div>
 <header class="main"><div class="wrap">
-  <a class="logo" href="<?php echo $wg_root; ?>" aria-label="Law Offices of West &amp; Ginos, LLC home"><img src="<?php echo $wg_img; ?>logo-white.svg" alt="Law Offices of West &amp; Ginos, LLC"></a>
+  <a class="logo" href="{{ROOT}}" aria-label="Law Offices of West &amp; Ginos, LLC home"><img src="/wp-content/uploads/2026/12/logo-white.svg" alt="Law Offices of West &amp; Ginos, LLC"></a>
   <nav class="primary" aria-label="Main">
-    <div class="dd"><a href="<?php echo $wg_root; ?>why-choose-us/">Why Choose Us</a><div class="dd-menu"><a href="<?php echo $wg_root; ?>why-choose-us/">Why Choose Us</a><a href="<?php echo $wg_root; ?>attorneys/trent-west/">Trent S. West</a><a href="<?php echo $wg_root; ?>attorneys/michael-ginos/">Michael G. Ginos</a><a href="#">Meet Our Team</a><a href="<?php echo $wg_root; ?>#results">Results</a><a href="<?php echo $wg_root; ?>reviews/">Reviews</a></div></div>
-    <div class="dd"><a href="<?php echo $wg_root; ?>#cases">Injury Cases</a><div class="dd-menu"><a href="<?php echo $wg_root; ?>car-accidents/">Car Accidents</a><a href="<?php echo $wg_root; ?>truck-accidents/">Truck Accidents</a><a href="<?php echo $wg_root; ?>motorcycle-accidents/">Motorcycle Accidents</a><a href="<?php echo $wg_root; ?>dog-bites/">Dog Bites</a><a href="<?php echo $wg_root; ?>slip-trip-fall/">Slip, Trip &amp; Fall</a><a href="<?php echo $wg_root; ?>pedestrian-accidents/">Pedestrian Accidents</a><a href="<?php echo $wg_root; ?>wrongful-death/">Wrongful Death</a><a href="<?php echo $wg_root; ?>catastrophic-injury/">Catastrophic Injury</a><a href="<?php echo $wg_root; ?>boating-accidents/">Boating Accidents</a><a href="<?php echo $wg_root; ?>dram-shop/">Dram Shop</a><a href="<?php echo $wg_root; ?>workers-compensation/">Workers' Compensation</a><a href="<?php echo $wg_root; ?>mesothelioma/">Mesothelioma</a><a href="<?php echo $wg_root; ?>nursing-home-abuse/">Nursing Home Abuse</a><a href="<?php echo $wg_root; ?>product-liability/">Product Liability</a></div></div>
-    <a href="<?php echo $wg_root; ?>traffic-criminal/">Traffic &amp; Criminal</a>
-    <div class="dd"><a href="<?php echo $wg_root; ?>estate-planning/">Estate Law</a><div class="dd-menu"><a href="<?php echo $wg_root; ?>estate-planning/">Estate Planning</a><a href="<?php echo $wg_root; ?>probate/">Probate</a></div></div>
-    <a href="<?php echo $wg_root; ?>attorney-referrals/">Attorney Referrals</a><a href="<?php echo $wg_root; ?>contact/">Contact</a>
+    <div class="dd"><a href="{{ROOT}}why-choose-us/">Why Choose Us</a><div class="dd-menu"><a href="{{ROOT}}why-choose-us/">Why Choose Us</a><a href="{{ROOT}}attorneys/trent-west/">Trent S. West</a><a href="{{ROOT}}attorneys/michael-ginos/">Michael G. Ginos</a><a href="#">Meet Our Team</a><a href="{{ROOT}}#results">Results</a><a href="{{ROOT}}reviews/">Reviews</a></div></div>
+    <div class="dd"><a href="{{ROOT}}#cases">Injury Cases</a><div class="dd-menu"><a href="{{ROOT}}car-accidents/">Car Accidents</a><a href="{{ROOT}}truck-accidents/">Truck Accidents</a><a href="{{ROOT}}motorcycle-accidents/">Motorcycle Accidents</a><a href="{{ROOT}}dog-bites/">Dog Bites</a><a href="{{ROOT}}slip-trip-fall/">Slip, Trip &amp; Fall</a><a href="{{ROOT}}pedestrian-accidents/">Pedestrian Accidents</a><a href="{{ROOT}}wrongful-death/">Wrongful Death</a><a href="{{ROOT}}catastrophic-injury/">Catastrophic Injury</a><a href="{{ROOT}}boating-accidents/">Boating Accidents</a><a href="{{ROOT}}dram-shop/">Dram Shop</a><a href="{{ROOT}}workers-compensation/">Workers' Compensation</a><a href="{{ROOT}}mesothelioma/">Mesothelioma</a><a href="{{ROOT}}nursing-home-abuse/">Nursing Home Abuse</a><a href="{{ROOT}}product-liability/">Product Liability</a></div></div>
+    <a href="{{ROOT}}traffic-criminal/">Traffic &amp; Criminal</a>
+    <div class="dd"><a href="{{ROOT}}estate-planning/">Estate Law</a><div class="dd-menu"><a href="{{ROOT}}estate-planning/">Estate Planning</a><a href="{{ROOT}}probate/">Probate</a></div></div>
+    <a href="{{ROOT}}attorney-referrals/">Attorney Referrals</a><a href="{{ROOT}}contact/">Contact</a>
   </nav>
   <a class="hdr-call" href="tel:+12173247777"><small>Free injury consultation</small><span>(217) 324-7777</span></a>
   <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
   <div class="mnav-in">
-    <details><summary>Why Choose Us</summary><a href="<?php echo $wg_root; ?>why-choose-us/">Why Choose Us</a><a href="<?php echo $wg_root; ?>attorneys/trent-west/">Trent S. West</a><a href="<?php echo $wg_root; ?>attorneys/michael-ginos/">Michael G. Ginos</a><a href="#">Meet Our Team</a><a href="<?php echo $wg_root; ?>#results">Results</a><a href="<?php echo $wg_root; ?>reviews/">Reviews</a></details>
-    <details><summary>Injury Cases</summary><a href="<?php echo $wg_root; ?>car-accidents/">Car Accidents</a><a href="<?php echo $wg_root; ?>truck-accidents/">Truck Accidents</a><a href="<?php echo $wg_root; ?>motorcycle-accidents/">Motorcycle Accidents</a><a href="<?php echo $wg_root; ?>dog-bites/">Dog Bites</a><a href="<?php echo $wg_root; ?>slip-trip-fall/">Slip, Trip &amp; Fall</a><a href="<?php echo $wg_root; ?>pedestrian-accidents/">Pedestrian Accidents</a><a href="<?php echo $wg_root; ?>wrongful-death/">Wrongful Death</a><a href="<?php echo $wg_root; ?>catastrophic-injury/">Catastrophic Injury</a><a href="<?php echo $wg_root; ?>boating-accidents/">Boating Accidents</a><a href="<?php echo $wg_root; ?>dram-shop/">Dram Shop</a><a href="<?php echo $wg_root; ?>workers-compensation/">Workers' Compensation</a><a href="<?php echo $wg_root; ?>mesothelioma/">Mesothelioma</a><a href="<?php echo $wg_root; ?>nursing-home-abuse/">Nursing Home Abuse</a><a href="<?php echo $wg_root; ?>product-liability/">Product Liability</a></details>
-    <a class="mtop" href="<?php echo $wg_root; ?>traffic-criminal/">Traffic &amp; Criminal</a>
-    <details><summary>Estate Law</summary><a href="<?php echo $wg_root; ?>estate-planning/">Estate Planning</a><a href="<?php echo $wg_root; ?>probate/">Probate</a></details>
-    <a class="mtop" href="<?php echo $wg_root; ?>attorney-referrals/">Attorney Referrals</a>
-    <a class="mtop" href="<?php echo $wg_root; ?>contact/">Contact</a>
+    <details><summary>Why Choose Us</summary><a href="{{ROOT}}why-choose-us/">Why Choose Us</a><a href="{{ROOT}}attorneys/trent-west/">Trent S. West</a><a href="{{ROOT}}attorneys/michael-ginos/">Michael G. Ginos</a><a href="#">Meet Our Team</a><a href="{{ROOT}}#results">Results</a><a href="{{ROOT}}reviews/">Reviews</a></details>
+    <details><summary>Injury Cases</summary><a href="{{ROOT}}car-accidents/">Car Accidents</a><a href="{{ROOT}}truck-accidents/">Truck Accidents</a><a href="{{ROOT}}motorcycle-accidents/">Motorcycle Accidents</a><a href="{{ROOT}}dog-bites/">Dog Bites</a><a href="{{ROOT}}slip-trip-fall/">Slip, Trip &amp; Fall</a><a href="{{ROOT}}pedestrian-accidents/">Pedestrian Accidents</a><a href="{{ROOT}}wrongful-death/">Wrongful Death</a><a href="{{ROOT}}catastrophic-injury/">Catastrophic Injury</a><a href="{{ROOT}}boating-accidents/">Boating Accidents</a><a href="{{ROOT}}dram-shop/">Dram Shop</a><a href="{{ROOT}}workers-compensation/">Workers' Compensation</a><a href="{{ROOT}}mesothelioma/">Mesothelioma</a><a href="{{ROOT}}nursing-home-abuse/">Nursing Home Abuse</a><a href="{{ROOT}}product-liability/">Product Liability</a></details>
+    <a class="mtop" href="{{ROOT}}traffic-criminal/">Traffic &amp; Criminal</a>
+    <details><summary>Estate Law</summary><a href="{{ROOT}}estate-planning/">Estate Planning</a><a href="{{ROOT}}probate/">Probate</a></details>
+    <a class="mtop" href="{{ROOT}}attorney-referrals/">Attorney Referrals</a>
+    <a class="mtop" href="{{ROOT}}contact/">Contact</a>
     <a class="mtop" href="https://secure.lawpay.com/pages/wglawoffice/operating" target="_blank" rel="noopener">Pay My Bill</a>
   </div>
 </nav>

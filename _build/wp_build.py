@@ -3,22 +3,21 @@
 
 Usage: python3 _build/wp_build.py   (run from the repo root, after build.py)
 
-Writes _build/wp/:
-  wg-site/ + wg-site.zip  the "West & Ginos Site Design" plugin (install the zip from GitHub)
-    templates/page-wg.php  page template "West & Ginos (new design)"
-    wg-site.php       enqueues, Enfold asset removal, content filters, page importer
-    parts/header.php, parts/footer.php, assets/site.css, assets/site.js, assets/img/logo-white.svg
-  pages/<slug>.html page bodies for WordPress (root-relative links, media-library images)
-  pages.json        slug, parent, title and body file for each page
-The partials and pages in _build/ stay the single source; never edit _build/wp by hand.
+Writes _build/wp/ (never edit by hand; the partials and pages in _build/ stay the single source):
+  design/header.html, footer.html, site.css, site.js   pulled by the plugin's sync ({"design":true})
+  pages/<slug>.html + pages.json                        pulled by the plugin's sync ({"pages":true})
+  wg-site.zip    the "West & Ginos Site Design" plugin, zipped from _build/wp-plugin/wg-site/.
+                 Uploaded once in WP admin (Plugins > Add New > Upload). Design and page changes
+                 then reach staging through the sync, with no plugin re-upload.
+Links are root-relative ("{{ROOT}}" in header/footer becomes home_url('/') at render time).
+Images point at the media library (/wp-content/uploads/2026/12/).
 """
-import json, os, re, shutil
+import json, os, re, shutil, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, '..')
 OUT = os.path.join(HERE, 'wp')
-THEME = os.path.join(OUT, 'wg-site')   # the plugin folder
-UPLOADS = '/wp-content/uploads/2026/12/'   # where the design images live in the media library
+UPLOADS = '/wp-content/uploads/2026/12/'
 
 src = open(os.path.join(HERE, 'build.py')).read()
 PAGES = eval(src[src.index('PAGES = [') + 8: src.index(']\nHEAD') + 1])
@@ -37,234 +36,44 @@ G_DATA = re.compile(r'data:image/png;base64,[A-Za-z0-9+/=]+')
 def page_body(html):
     html = html.replace('{{ROOT}}assets/img/', UPLOADS)
     html = G_DATA.sub(UPLOADS + 'google-g.png', html)
-    html = html.replace('{{ROOT}}', '/')
-    return html
+    return html.replace('{{ROOT}}', '/')
 
-def php_part(html):
-    html = html.replace('{{ROOT}}assets/img/', '<?php echo $wg_img; ?>')
-    html = html.replace('{{ROOT}}', '<?php echo $wg_root; ?>')
-    # Reviews page now exists in WordPress
-    html = html.replace('<a href="#">Reviews</a>', '<a href="<?php echo $wg_root; ?>reviews/">Reviews</a>')
+def part(html):
+    html = html.replace('{{ROOT}}assets/img/', UPLOADS)
+    # Pages that exist in WordPress but have no mockup
+    html = html.replace('<a href="#">Reviews</a>', '<a href="{{ROOT}}reviews/">Reviews</a>')
     return html
-
-VARS = "<?php $wg_root = esc_url( home_url( '/' ) ); $wg_img = esc_url( WG_SITE_URL . 'assets/img/' ); ?>\n"
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
+D = os.path.join(OUT, 'design')
 
-# ---- theme: header / footer
-header = VARS + '''<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-<meta charset="<?php bloginfo( 'charset' ); ?>">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<?php wp_head(); ?>
-</head>
-<body <?php body_class( 'wg' ); ?>>
-<?php wp_body_open(); ?>
-''' + read(HERE, 'partials', 'icons.html') + '<div class="site">\n' + php_part(read(HERE, 'partials', 'header.html'))
-write(os.path.join(THEME, 'parts', 'header.php'), header)
+write(os.path.join(D, 'header.html'), read(HERE, 'partials', 'icons.html') + '<div class="site">\n' + part(read(HERE, 'partials', 'header.html')))
+write(os.path.join(D, 'footer.html'), part(read(HERE, 'partials', 'footer.html')) + '</div><!-- .site -->\n')
 
-footer = VARS + php_part(read(HERE, 'partials', 'footer.html')) + '</div><!-- .site -->\n<?php wp_footer(); ?>\n</body>\n</html>\n'
-write(os.path.join(THEME, 'parts', 'footer.php'), footer)
+js = read(HERE, 'partials', 'script.html').replace('<script>', '').replace('</script>', '')
+skip = ('stage', 'v-desk', 'wgA-view', '#mobile', 'set(false)')   # preview-only desktop/mobile toggle
+write(os.path.join(D, 'site.js'), '\n'.join(l for l in js.split('\n') if not any(s in l for s in skip)).strip() + '\n')
 
-# ---- theme: script (preview-only desktop/mobile toggle removed)
-js = read(HERE, 'partials', 'script.html')
-js = js.replace('<script>', '').replace('</script>', '')
-lines = [l for l in js.split('\n') if 'stage' not in l and 'v-desk' not in l and "wgA-view" not in l and "#mobile" not in l and "set(false)" not in l]
-write(os.path.join(THEME, 'assets', 'site.js'), '\n'.join(lines).strip() + '\n')
-
-# ---- theme: styles (mockup CSS + WordPress overrides)
-css = read(REPO, 'west-ginos', 'assets', 'site.css')
-css += '''
+css = read(REPO, 'west-ginos', 'assets', 'site.css') + '''
 /* ---- WordPress overrides (wp_build.py) ---- */
 body.wg{background:var(--white)}
-body.wg.admin-bar .mnav{top:auto}
 .wg .site img{max-width:100%}
 '''
-write(os.path.join(THEME, 'assets', 'site.css'), css)
-os.makedirs(os.path.join(THEME, 'assets', 'img'), exist_ok=True)
-shutil.copy(os.path.join(REPO, 'west-ginos', 'assets', 'img', 'logo-white.svg'), os.path.join(THEME, 'assets', 'img', 'logo-white.svg'))
+write(os.path.join(D, 'site.css'), css)
 
-# ---- theme: template + functions include
-write(os.path.join(THEME, 'templates', 'page-wg.php'), '''<?php
-/* West & Ginos (new design) page template. Generated by _build/wp_build.py. */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-include WG_SITE_DIR . 'parts/header.php';
-while ( have_posts() ) {
-	the_post();
-	the_content();
-}
-include WG_SITE_DIR . 'parts/footer.php';
-''')
-
-write(os.path.join(THEME, 'wg-site.php'), r'''<?php
-/**
- * Plugin Name: West & Ginos Site Design
- * Description: The approved West & Ginos design: page template, header, footer, styles. Generated by _build/wp_build.py in the clickgiant-previews repo; don't edit on the server.
- * Version: VERSION
- * Author: ClickGiant
- */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-define( 'WG_SITE_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WG_SITE_URL', plugin_dir_url( __FILE__ ) );
-
-/* Offer the template in the page editor and use it when chosen. */
-add_filter( 'theme_page_templates', function ( $t ) {
-	$t['wg-page'] = 'West & Ginos (new design)';
-	return $t;
-} );
-add_filter( 'template_include', function ( $tpl ) {
-	return wg_is_custom() ? WG_SITE_DIR . 'templates/page-wg.php' : $tpl;
-}, 99 );
-
-function wg_is_custom() {
-	return is_singular( 'page' ) && 'wg-page' === get_page_template_slug( get_queried_object_id() );
-}
-
-/* Design assets. */
-add_action( 'wp_enqueue_scripts', function () {
-	if ( ! wg_is_custom() ) {
-		return;
-	}
-	$dir = WG_SITE_DIR . 'assets';
-	$uri = WG_SITE_URL . 'assets';
-	wp_enqueue_style( 'wg-fonts', 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap', array(), null );
-	wp_enqueue_style( 'wg-site', $uri . '/site.css', array( 'wg-fonts' ), filemtime( $dir . '/site.css' ) );
-	wp_enqueue_script( 'wg-site', $uri . '/site.js', array(), filemtime( $dir . '/site.js' ), array( 'in_footer' => true ) );
-}, 20 );
-
-/* On the new-design template, drop Enfold's CSS and JS so the approved design renders as-is. */
-add_action( 'wp_enqueue_scripts', function () {
-	if ( ! wg_is_custom() ) {
-		return;
-	}
-	$keep = '/^(wg-|admin-bar|dashicons|contact-form-7|wpcf7|swv|yoast|query-monitor)/';
-	foreach ( wp_styles()->queue as $h ) {
-		if ( ! preg_match( $keep, $h ) ) {
-			wp_dequeue_style( $h );
-		}
-	}
-	foreach ( wp_scripts()->queue as $h ) {
-		if ( ! preg_match( $keep, $h ) ) {
-			wp_dequeue_script( $h );
-		}
-	}
-}, 9999 );
-
-/* Page bodies are stored as finished HTML: no auto paragraphs or curly-quote rewriting. */
-add_action( 'wp', function () {
-	if ( wg_is_custom() ) {
-		remove_filter( 'the_content', 'wpautop' );
-		remove_filter( 'the_content', 'wptexturize' );
-	}
-} );
-
-/* Keep the Classic Editor on the Text tab for these pages so the Visual tab can't rewrite the HTML. */
-add_filter( 'user_can_richedit', function ( $can ) {
-	global $post;
-	if ( $post && 'wg-page' === get_page_template_slug( $post ) ) {
-		return false;
-	}
-	return $can;
-} );
-
-/*
- * Page importer: POST /wp-json/wg/v1/import (administrators only).
- * Pulls _build/wp/pages.json and the page bodies from the clickgiant-previews repo on GitHub
- * and creates or updates each page with the new-design template. Body: {"slugs":["home",...]} (optional).
- * Remove this block at launch.
- */
-add_action( 'rest_api_init', function () {
-	register_rest_route( 'wg/v1', '/import', array(
-		'methods'             => 'POST',
-		'permission_callback' => function () {
-			return current_user_can( 'manage_options' );
-		},
-		'callback'            => function ( WP_REST_Request $req ) {
-			$base = 'https://raw.githubusercontent.com/jerrycahalan/clickgiant-previews/main/_build/wp/';
-			$res  = wp_remote_get( $base . 'pages.json?' . time(), array( 'timeout' => 20 ) );
-			$list = json_decode( wp_remote_retrieve_body( $res ), true );
-			if ( ! is_array( $list ) ) {
-				return new WP_Error( 'wg_fetch', 'Could not read pages.json' );
-			}
-			$only = (array) $req->get_param( 'slugs' );
-			$done = array();
-			foreach ( $list as $p ) {
-				if ( $only && ! in_array( $p['slug'], $only, true ) ) {
-					continue;
-				}
-				$parent_id = 0;
-				if ( $p['parent'] ) {
-					$parent = get_page_by_path( $p['parent'] );
-					if ( ! $parent ) {
-						$parent_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => ucwords( $p['parent'] ), 'post_name' => $p['parent'] ) );
-					} else {
-						$parent_id = $parent->ID;
-					}
-				}
-				$body = wp_remote_retrieve_body( wp_remote_get( $base . $p['file'] . '?' . time(), array( 'timeout' => 20 ) ) );
-				if ( '' === $body ) {
-					$done[ $p['slug'] ] = 'fetch failed';
-					continue;
-				}
-				$path     = $p['parent'] ? $p['parent'] . '/' . $p['slug'] : $p['slug'];
-				$existing = get_page_by_path( $path );
-				$data     = array(
-					'post_type'    => 'page',
-					'post_status'  => 'publish',
-					'post_title'   => $p['title'],
-					'post_name'    => $p['slug'],
-					'post_parent'  => $parent_id,
-					'post_content' => wp_slash( $body ),
-				);
-				if ( $existing ) {
-					$data['ID'] = $existing->ID;
-					$id         = wp_update_post( $data, true );
-				} else {
-					$id = wp_insert_post( $data, true );
-				}
-				if ( is_wp_error( $id ) ) {
-					$done[ $p['slug'] ] = $id->get_error_message();
-					continue;
-				}
-				update_post_meta( $id, '_wp_page_template', 'wg-page' );
-				if ( 'home' === $p['slug'] ) {
-					update_option( 'show_on_front', 'page' );
-					update_option( 'page_on_front', $id );
-				}
-				$done[ $p['slug'] ] = $id;
-			}
-			return $done;
-		},
-	) );
-} );
-''')
-
-# ---- pages
 pages = []
 for body, out, title, label in PAGES:
     path = out[:-len('index.html')].strip('/')
     slug = path.split('/')[-1] if path else 'home'
     parent = path.split('/')[0] if '/' in path else ''
-    clean = re.sub(r'\s*\|\s*West &amp; Ginos Preview$', '', title).replace('&amp;', '&')
-    if slug == 'home':
-        clean = 'Home'
+    clean = 'Home' if slug == 'home' else re.sub(r'\s*\|\s*West &amp; Ginos Preview$', '', title).replace('&amp;', '&')
     write(os.path.join(OUT, 'pages', slug + '.html'), page_body(read(HERE, 'pages', body)))
     pages.append({'slug': slug, 'parent': parent, 'title': clean, 'file': 'pages/' + slug + '.html'})
 write(os.path.join(OUT, 'pages.json'), json.dumps(pages, indent=1))
-import time, zipfile
-ver = time.strftime('%Y.%m.%d.%H%M')
-mp = os.path.join(THEME, 'wg-site.php')
-write(mp, read(mp).replace('VERSION', ver))
-zp = os.path.join(OUT, 'wg-site.zip')
-with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
-    for root, _, files in os.walk(THEME):
-        for f in files:
-            full = os.path.join(root, f)
-            z.write(full, os.path.join('wg-site', os.path.relpath(full, THEME)))
-print('plugin', ver, 'files:', sum(len(f) for _, _, f in os.walk(THEME)), '| pages:', len(pages))
+
+plug = os.path.join(HERE, 'wp-plugin', 'wg-site')
+with zipfile.ZipFile(os.path.join(OUT, 'wg-site.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(os.listdir(plug)):
+        z.write(os.path.join(plug, f), 'wg-site/' + f)
+print('design: 4 files | pages:', len(pages), '| plugin zip:', sorted(os.listdir(plug)))
