@@ -66,6 +66,12 @@
   "file": "pages/michael-ginos.html"
  },
  {
+  "slug": "reviews",
+  "parent": "",
+  "title": "Client Reviews",
+  "file": "pages/reviews.html"
+ },
+ {
   "slug": "contact",
   "parent": "",
   "title": "Contact Us",

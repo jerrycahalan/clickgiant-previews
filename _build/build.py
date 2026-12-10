@@ -19,6 +19,7 @@ PAGES = [
     ('why-choose-us.html', 'why-choose-us/index.html', 'Why Choose Us | West &amp; Ginos Preview', 'Why Choose Us page (approved)'),
     ('trent-west.html', 'attorneys/trent-west/index.html', 'Trent S. West | West &amp; Ginos Preview', 'Trent West bio (approved)'),
     ('michael-ginos.html', 'attorneys/michael-ginos/index.html', 'Michael G. Ginos | West &amp; Ginos Preview', 'Michael Ginos bio (draft 2)'),
+    ('reviews.html', 'reviews/index.html', 'Client Reviews | West &amp; Ginos Preview', 'Reviews page (draft 1)'),
     ('contact.html', 'contact/index.html', 'Contact Us | West &amp; Ginos Preview', 'Contact page (draft 1)'),
     ('attorney-referrals.html', 'attorney-referrals/index.html', 'Attorney Referrals | West &amp; Ginos Preview', 'Attorney Referrals page (draft 1)'),
     ('workers-compensation.html', 'workers-compensation/index.html', "Workers' Compensation Lawyers | West &amp; Ginos Preview", "Workers' Compensation page (draft 1)"),
