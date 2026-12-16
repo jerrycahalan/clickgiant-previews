@@ -13,6 +13,7 @@ Links are root-relative ("{{ROOT}}" in header/footer becomes home_url('/') at re
 Images point at the media library (/wp-content/uploads/2026/12/).
 """
 import json, os, re, shutil, sys, zipfile
+from html import unescape as html_unescape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wp_forms import convert
 
@@ -112,8 +113,13 @@ for body, out, title, label in PAGES:
     slug = path.split('/')[-1] if path else 'home'
     parent = path.split('/')[0] if '/' in path else ''
     clean = 'Home' if slug == 'home' else re.sub(r'\s*\|\s*West &amp; Ginos Preview$', '', title).replace('&amp;', '&')
-    write(os.path.join(OUT, 'pages', slug + '.html'), page_body(read(HERE, 'pages', body)))
-    pages.append({'slug': slug, 'parent': parent, 'title': clean, 'file': 'pages/' + slug + '.html'})
+    src_html = read(HERE, 'pages', body)
+    write(os.path.join(OUT, 'pages', slug + '.html'), page_body(src_html))
+    lede = re.search(r'<p class="lede"[^>]*>(.*?)</p>', src_html, re.S)
+    desc = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', lede.group(1))).strip() if lede else ''
+    desc = (desc[:152].rsplit(' ', 1)[0] + '...') if len(desc) > 155 else desc
+    seo = 'Personal Injury Lawyers in Litchfield & Nokomis, IL | West & Ginos' if slug == 'home' else clean + ' | West & Ginos Law'
+    pages.append({'slug': slug, 'parent': parent, 'title': clean, 'file': 'pages/' + slug + '.html', 'seo_title': seo, 'seo_desc': html_unescape(desc)})
 write(os.path.join(OUT, 'pages.json'), json.dumps(pages, indent=1))
 write(os.path.join(OUT, 'forms.json'), json.dumps(FORMS, indent=1))
 

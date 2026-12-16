@@ -3,216 +3,288 @@
   "slug": "home",
   "parent": "",
   "title": "Home",
-  "file": "pages/home.html"
+  "file": "pages/home.html",
+  "seo_title": "Personal Injury Lawyers in Litchfield & Nokomis, IL | West & Ginos",
+  "seo_desc": "Trent or Michael handles your case personally, and our team keeps you updated from the first call to the final check. We meet you where you are, and..."
  },
  {
   "slug": "car-accidents",
   "parent": "",
   "title": "Car Accident Lawyers",
-  "file": "pages/car-accidents.html"
+  "file": "pages/car-accidents.html",
+  "seo_title": "Car Accident Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in a crash that wasn't your fault? Trent or Michael handles your case personally, deals with the insurance companies for you, and you pay nothing..."
  },
  {
   "slug": "truck-accidents",
   "parent": "",
   "title": "Truck Accident Lawyers",
-  "file": "pages/truck-accidents.html"
+  "file": "pages/truck-accidents.html",
+  "seo_title": "Truck Accident Lawyers | West & Ginos Law",
+  "seo_desc": "Hit by a semi, a delivery truck or farm equipment? The trucking company already has people working on its side. Trent or Michael will work on yours,..."
  },
  {
   "slug": "dog-bites",
   "parent": "",
   "title": "Dog Bite Lawyers",
-  "file": "pages/dog-bites.html"
+  "file": "pages/dog-bites.html",
+  "seo_title": "Dog Bite Lawyers | West & Ginos Law",
+  "seo_desc": "Bitten or knocked down by someone else's dog? Illinois law holds the owner responsible, and the claim is usually paid by insurance. Trent or Michael..."
  },
  {
   "slug": "slip-trip-fall",
   "parent": "",
   "title": "Slip, Trip & Fall Lawyers",
-  "file": "pages/slip-trip-fall.html"
+  "file": "pages/slip-trip-fall.html",
+  "seo_title": "Slip, Trip & Fall Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in a fall because a property owner ignored a hazard? Trent or Michael handles your case personally, deals with the insurance company for you, and..."
  },
  {
   "slug": "traffic-criminal",
   "parent": "",
   "title": "Traffic & Criminal Defense",
-  "file": "pages/traffic-criminal.html"
+  "file": "pages/traffic-criminal.html",
+  "seo_title": "Traffic & Criminal Defense | West & Ginos Law",
+  "seo_desc": "Ticketed, arrested for DUI or facing a criminal charge? Both of our attorneys are former prosecutors. We know how the other side builds a case, and how..."
  },
  {
   "slug": "estate-planning",
   "parent": "",
   "title": "Estate Planning",
-  "file": "pages/estate-planning.html"
+  "file": "pages/estate-planning.html",
+  "seo_title": "Estate Planning | West & Ginos Law",
+  "seo_desc": "Wills, powers of attorney and a plan that protects your family, explained in plain English by lawyers who live in your community."
  },
  {
   "slug": "probate",
   "parent": "",
   "title": "Probate",
-  "file": "pages/probate.html"
+  "file": "pages/probate.html",
+  "seo_title": "Probate | West & Ginos Law",
+  "seo_desc": "Lost a loved one and left in charge of their estate or just have questions as an heir? We'll guide you through the Illinois probate process step by..."
  },
  {
   "slug": "why-choose-us",
   "parent": "",
   "title": "Why Choose Us",
-  "file": "pages/why-choose-us.html"
+  "file": "pages/why-choose-us.html",
+  "seo_title": "Why Choose Us | West & Ginos Law",
+  "seo_desc": "A small team by design. You get a lawyer who knows your name, calls you back the same business day and lives in the same community you do."
  },
  {
   "slug": "trent-west",
   "parent": "attorneys",
   "title": "Trent S. West",
-  "file": "pages/trent-west.html"
+  "file": "pages/trent-west.html",
+  "seo_title": "Trent S. West | West & Ginos Law",
+  "seo_desc": "Trent grew up in Nokomis and came home to practice law. As a former prosecutor, he knows how a case gets built and challenged in court, and he puts..."
  },
  {
   "slug": "michael-ginos",
   "parent": "attorneys",
   "title": "Michael G. Ginos",
-  "file": "pages/michael-ginos.html"
+  "file": "pages/michael-ginos.html",
+  "seo_title": "Michael G. Ginos | West & Ginos Law",
+  "seo_desc": "Michael is a third-generation Montgomery County lawyer. Before coming home to Hillsboro, he was part of a trial team taking on some of the largest..."
  },
  {
   "slug": "reviews",
   "parent": "",
   "title": "Client Reviews",
-  "file": "pages/reviews.html"
+  "file": "pages/reviews.html",
+  "seo_title": "Client Reviews | West & Ginos Law",
+  "seo_desc": "At the Law Offices of West & Ginos, LLC, we're proud of the relationships we've built with our clients. Here's what they say about working with..."
  },
  {
   "slug": "contact",
   "parent": "",
   "title": "Contact Us",
-  "file": "pages/contact.html"
+  "file": "pages/contact.html",
+  "seo_title": "Contact Us | West & Ginos Law",
+  "seo_desc": "Call either office, send us a message or ask us to come to you. Reach out during the week and you'll hear back from us the same business day."
  },
  {
   "slug": "attorney-referrals",
   "parent": "",
   "title": "Attorney Referrals",
-  "file": "pages/attorney-referrals.html"
+  "file": "pages/attorney-referrals.html",
+  "seo_title": "Attorney Referrals | West & Ginos Law",
+  "seo_desc": "Have a client with an injury case outside your practice? Send it to us. We'll take good care of your client, keep you in the loop and pay referral fees..."
  },
  {
   "slug": "workers-compensation",
   "parent": "",
   "title": "Workers' Compensation Lawyers",
-  "file": "pages/workers-compensation.html"
+  "file": "pages/workers-compensation.html",
+  "seo_title": "Workers' Compensation Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt on the job? You have rights under Illinois law, and deadlines that start the day you're hurt. We'll connect you with the right workers' comp..."
  },
  {
   "slug": "mesothelioma",
   "parent": "",
   "title": "Mesothelioma Lawyers",
-  "file": "pages/mesothelioma.html"
+  "file": "pages/mesothelioma.html",
+  "seo_title": "Mesothelioma Lawyers | West & Ginos Law",
+  "seo_desc": "A mesothelioma diagnosis is overwhelming, and it often comes decades after the work that caused it. We help workers and families find out where the..."
  },
  {
   "slug": "nursing-home-abuse",
   "parent": "",
   "title": "Nursing Home Abuse Lawyers",
-  "file": "pages/nursing-home-abuse.html"
+  "file": "pages/nursing-home-abuse.html",
+  "seo_title": "Nursing Home Abuse Lawyers | West & Ginos Law",
+  "seo_desc": "Bedsores, falls, dehydration and unexplained injuries. When a nursing home neglects someone you love, Illinois law gives residents and families real..."
  },
  {
   "slug": "product-liability",
   "parent": "",
   "title": "Product Liability Lawyers",
-  "file": "pages/product-liability.html"
+  "file": "pages/product-liability.html",
+  "seo_title": "Product Liability Lawyers | West & Ginos Law",
+  "seo_desc": "When a defective vehicle part, machine, medical device or household product hurts you, the company that made or sold it may be responsible. We know how..."
  },
  {
   "slug": "motorcycle-accidents",
   "parent": "",
   "title": "Motorcycle Accident Lawyers",
-  "file": "pages/motorcycle-accidents.html"
+  "file": "pages/motorcycle-accidents.html",
+  "seo_title": "Motorcycle Accident Lawyers | West & Ginos Law",
+  "seo_desc": "Riders get hurt badly, then get blamed for it. Trent or Michael handles your case personally, pushes back on the bias against bikers, and you pay..."
  },
  {
   "slug": "pedestrian-accidents",
   "parent": "",
   "title": "Pedestrian Accident Lawyers",
-  "file": "pages/pedestrian-accidents.html"
+  "file": "pages/pedestrian-accidents.html",
+  "seo_title": "Pedestrian Accident Lawyers | West & Ginos Law",
+  "seo_desc": "When a driver hits someone on foot, the injuries are serious and life changes overnight. Trent or Michael handles your case personally, and you pay..."
  },
  {
   "slug": "wrongful-death",
   "parent": "",
   "title": "Wrongful Death Lawyers",
-  "file": "pages/wrongful-death.html"
+  "file": "pages/wrongful-death.html",
+  "seo_title": "Wrongful Death Lawyers | West & Ginos Law",
+  "seo_desc": "Losing someone because of another person's carelessness is hard to put into words. We'll handle the legal side with patience and care, so your family..."
  },
  {
   "slug": "catastrophic-injury",
   "parent": "",
   "title": "Catastrophic Injury Lawyers",
-  "file": "pages/catastrophic-injury.html"
+  "file": "pages/catastrophic-injury.html",
+  "seo_title": "Catastrophic Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Spinal cord injuries, brain injuries, amputations and severe burns change everything. Your case needs a long view of what your life will cost, not a..."
  },
  {
   "slug": "boating-accidents",
   "parent": "",
   "title": "Boating Accident Lawyers",
-  "file": "pages/boating-accidents.html"
+  "file": "pages/boating-accidents.html",
+  "seo_title": "Boating Accident Lawyers | West & Ginos Law",
+  "seo_desc": "A day on the lake can turn dangerous fast when an operator is careless, speeding or drinking. If you or someone you love was hurt on the water, we can..."
  },
  {
   "slug": "dram-shop",
   "parent": "",
   "title": "Dram Shop Lawyers",
-  "file": "pages/dram-shop.html"
+  "file": "pages/dram-shop.html",
+  "seo_title": "Dram Shop Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt by a drunk driver or an intoxicated person? Illinois law can make the bar, restaurant or store that sold the alcohol pay too, on top of the person..."
  },
  {
   "slug": "litchfield-il",
   "parent": "",
   "title": "Litchfield Personal Injury Lawyers",
-  "file": "pages/litchfield-il.html"
+  "file": "pages/litchfield-il.html",
+  "seo_title": "Litchfield Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Our Litchfield office is right on North State Street. If you were hurt in a crash or an accident in or around Litchfield, Trent or Michael will sit..."
  },
  {
   "slug": "nokomis-il",
   "parent": "",
   "title": "Nokomis Personal Injury Lawyers",
-  "file": "pages/nokomis-il.html"
+  "file": "pages/nokomis-il.html",
+  "seo_title": "Nokomis Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Trent grew up in Nokomis and came home to practice law. Our Nokomis office on West Central Street is where this firm started. If you or someone in your..."
  },
  {
   "slug": "hillsboro-il",
   "parent": "",
   "title": "Hillsboro Personal Injury Lawyers",
-  "file": "pages/hillsboro-il.html"
+  "file": "pages/hillsboro-il.html",
+  "seo_title": "Hillsboro Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Michael grew up in Hillsboro, and his family has practiced law in Montgomery County since 1948. If you were hurt in or around Hillsboro, you'll work..."
  },
  {
   "slug": "carlinville-il",
   "parent": "",
   "title": "Carlinville Personal Injury Lawyers",
-  "file": "pages/carlinville-il.html"
+  "file": "pages/carlinville-il.html",
+  "seo_title": "Carlinville Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Carlinville or anywhere in Macoupin County? Trent or Michael handles your case personally, deals with the insurance companies and takes it to..."
  },
  {
   "slug": "springfield-il",
   "parent": "",
   "title": "Springfield Personal Injury Lawyers",
-  "file": "pages/springfield-il.html"
+  "file": "pages/springfield-il.html",
+  "seo_title": "Springfield Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Springfield or anywhere in Sangamon County? You don't need a big-city firm that hands you off to a case manager. Trent or Michael handles your..."
  },
  {
   "slug": "edwardsville-il",
   "parent": "",
   "title": "Edwardsville Personal Injury Lawyers",
-  "file": "pages/edwardsville-il.html"
+  "file": "pages/edwardsville-il.html",
+  "seo_title": "Edwardsville Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Edwardsville or anywhere in Madison County? Trent was a Madison County prosecutor, and both of our attorneys handled injury cases at larger..."
  },
  {
   "slug": "taylorville-il",
   "parent": "",
   "title": "Taylorville Personal Injury Lawyers",
-  "file": "pages/taylorville-il.html"
+  "file": "pages/taylorville-il.html",
+  "seo_title": "Taylorville Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Taylorville or anywhere in Christian County? Trent or Michael handles your case personally, deals with the insurance companies and goes to the..."
  },
  {
   "slug": "vandalia-il",
   "parent": "",
   "title": "Vandalia Personal Injury Lawyers",
-  "file": "pages/vandalia-il.html"
+  "file": "pages/vandalia-il.html",
+  "seo_title": "Vandalia Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Vandalia or anywhere in Fayette County? Trent started his law career in Vandalia, and today he or Michael will handle your case personally,..."
  },
  {
   "slug": "effingham-il",
   "parent": "",
   "title": "Effingham Personal Injury Lawyers",
-  "file": "pages/effingham-il.html"
+  "file": "pages/effingham-il.html",
+  "seo_title": "Effingham Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Effingham or anywhere in Effingham County? Trent or Michael will handle your case personally, from the first call to the Effingham County..."
  },
  {
   "slug": "greenville-il",
   "parent": "",
   "title": "Greenville Personal Injury Lawyers",
-  "file": "pages/greenville-il.html"
+  "file": "pages/greenville-il.html",
+  "seo_title": "Greenville Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Greenville or anywhere in Bond County? Trent was a prosecutor in the same judicial circuit, and now he or Michael will handle your case..."
  },
  {
   "slug": "staunton-il",
   "parent": "",
   "title": "Staunton Personal Injury Lawyers",
-  "file": "pages/staunton-il.html"
+  "file": "pages/staunton-il.html",
+  "seo_title": "Staunton Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Staunton or the south end of Macoupin County? Trent or Michael will handle your case personally, from the first call to the Macoupin County..."
  },
  {
   "slug": "mt-olive-il",
   "parent": "",
   "title": "Mt. Olive Personal Injury Lawyers",
-  "file": "pages/mt-olive-il.html"
+  "file": "pages/mt-olive-il.html",
+  "seo_title": "Mt. Olive Personal Injury Lawyers | West & Ginos Law",
+  "seo_desc": "Hurt in Mt. Olive or anywhere in Macoupin County? Trent or Michael will handle your case personally, from the first call to the Macoupin County..."
  }
 ]

@@ -236,6 +236,12 @@ function wg_sync( WP_REST_Request $req ) {
 				continue;
 			}
 			update_post_meta( $id, '_wp_page_template', 'wg-page' );
+			if ( ! empty( $p['seo_title'] ) ) {
+				update_post_meta( $id, '_yoast_wpseo_title', $p['seo_title'] );
+			}
+			if ( ! empty( $p['seo_desc'] ) ) {
+				update_post_meta( $id, '_yoast_wpseo_metadesc', $p['seo_desc'] );
+			}
 			if ( 'home' === $p['slug'] ) {
 				update_option( 'show_on_front', 'page' );
 				update_option( 'page_on_front', $id );
