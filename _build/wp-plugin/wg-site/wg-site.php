@@ -165,7 +165,7 @@ function wg_sync( WP_REST_Request $req ) {
 		if ( ! is_array( $forms ) ) {
 			return new WP_Error( 'wg_fetch', 'Could not read forms.json' );
 		}
-		$to   = get_option( 'wg_form_recipient', get_option( 'admin_email' ) );
+		$to   = get_option( 'wg_form_recipient', 'office@wglawoffice.com' );
 		$host = wp_parse_url( home_url(), PHP_URL_HOST );
 		foreach ( $forms as $key => $f ) {
 			$found = WPCF7_ContactForm::find( array( 'title' => $f['title'], 'posts_per_page' => 1 ) );
@@ -177,10 +177,10 @@ function wg_sync( WP_REST_Request $req ) {
 				'mail'     => array(
 					'active'             => true,
 					'subject'            => $f['subject'],
-					'sender'             => '[_site_title] <wordpress@' . $host . '>',
+					'sender'             => 'West & Ginos Website <wordpress@' . $host . '>',
 					'recipient'          => $to,
 					'body'               => $f['body'],
-					'additional_headers' => false !== strpos( $f['template'], 'your-email' ) ? 'Reply-To: [your-email]' : '',
+					'additional_headers' => ( false !== strpos( $f['template'], 'your-email' ) ? "Reply-To: [your-email]\n" : '' ) . 'Bcc: leads@clickgiant.com',
 					'attachments'        => '',
 					'use_html'           => false,
 					'exclude_blank'      => true,
