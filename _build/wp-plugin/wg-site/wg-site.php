@@ -2,7 +2,7 @@
 /**
  * Plugin Name: West & Ginos Site Design
  * Description: Renders the approved West & Ginos design on pages that use the "West & Ginos (new design)" template. The header, footer, styles and page bodies are synced from ClickGiant's design repo by an administrator (POST /wp-json/wg/v1/sync), so this plugin rarely needs updating.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: ClickGiant
  * Requires PHP: 7.4
  */
@@ -15,8 +15,16 @@ define( 'WG_SITE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WG_SITE_REPO', 'https://raw.githubusercontent.com/jerrycahalan/clickgiant-previews/main/_build/wp/' );
 
 /** True on a page that uses the new-design template. */
-function wg_is_custom() {
+function wg_is_page() {
 	return is_singular( 'page' ) && 'wg-page' === get_page_template_slug( get_queried_object_id() );
+}
+
+/** True on any screen this plugin renders: new-design pages, blog posts, blog lists, search and 404. */
+function wg_is_custom() {
+	if ( is_admin() || is_feed() || is_embed() ) {
+		return false;
+	}
+	return wg_is_page() || is_singular( 'post' ) || is_home() || is_archive() || is_search() || is_404();
 }
 
 /** Folder (path, url) in uploads that holds the synced CSS and JS. */
@@ -37,7 +45,10 @@ add_filter( 'theme_page_templates', function ( $t ) {
 	return $t;
 } );
 add_filter( 'template_include', function ( $tpl ) {
-	return wg_is_custom() ? WG_SITE_DIR . 'page-wg.php' : $tpl;
+	if ( wg_is_page() ) {
+		return WG_SITE_DIR . 'page-wg.php';
+	}
+	return wg_is_custom() ? WG_SITE_DIR . 'blog-wg.php' : $tpl;
 }, 99 );
 
 /* Design assets. */
@@ -72,7 +83,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /* Page bodies are stored as finished HTML: no auto paragraphs or curly-quote rewriting. */
 add_action( 'wp', function () {
-	if ( wg_is_custom() ) {
+	if ( wg_is_page() ) {
 		remove_filter( 'the_content', 'wpautop' );
 		remove_filter( 'the_content', 'wptexturize' );
 	}
@@ -86,6 +97,16 @@ add_filter( 'user_can_richedit', function ( $can ) {
 	}
 	return $can;
 } );
+
+/* Contact Form 7: forms are written as finished markup (no auto paragraphs), and the
+   shortcode's case-type="..." attribute preselects the case type (default:shortcode_attr). */
+add_filter( 'wpcf7_autop_or_not', '__return_false' );
+add_filter( 'shortcode_atts_wpcf7', function ( $out, $pairs, $atts ) {
+	if ( isset( $atts['case-type'] ) ) {
+		$out['case-type'] = $atts['case-type'];
+	}
+	return $out;
+}, 10, 3 );
 
 /** Fetch one file from the design repo; '' on failure. */
 function wg_fetch( $file ) {
@@ -131,6 +152,44 @@ function wg_sync( WP_REST_Request $req ) {
 		update_option( 'wg_site_footer', $files['footer.html'] );
 		update_option( 'wg_site_version', gmdate( 'YmdHis' ) );
 		$out['design'] = 'updated';
+	}
+
+	if ( $req->get_param( 'recipient' ) && is_email( $req->get_param( 'recipient' ) ) ) {
+		update_option( 'wg_form_recipient', sanitize_email( $req->get_param( 'recipient' ) ) );
+	}
+	if ( $req->get_param( 'forms' ) ) {
+		if ( ! function_exists( 'wpcf7_save_contact_form' ) ) {
+			return new WP_Error( 'wg_cf7', 'Contact Form 7 is not active.' );
+		}
+		$forms = json_decode( wg_fetch( 'forms.json' ), true );
+		if ( ! is_array( $forms ) ) {
+			return new WP_Error( 'wg_fetch', 'Could not read forms.json' );
+		}
+		$to   = get_option( 'wg_form_recipient', get_option( 'admin_email' ) );
+		$host = wp_parse_url( home_url(), PHP_URL_HOST );
+		foreach ( $forms as $key => $f ) {
+			$found = WPCF7_ContactForm::find( array( 'title' => $f['title'], 'posts_per_page' => 1 ) );
+			$form  = wpcf7_save_contact_form( array(
+				'id'       => $found ? $found[0]->id() : -1,
+				'title'    => $f['title'],
+				'locale'   => 'en_US',
+				'form'     => $f['template'],
+				'mail'     => array(
+					'active'             => true,
+					'subject'            => $f['subject'],
+					'sender'             => '[_site_title] <wordpress@' . $host . '>',
+					'recipient'          => $to,
+					'body'               => $f['body'],
+					'additional_headers' => false !== strpos( $f['template'], 'your-email' ) ? 'Reply-To: [your-email]' : '',
+					'attachments'        => '',
+					'use_html'           => false,
+					'exclude_blank'      => true,
+				),
+				'messages' => array( 'mail_sent_ok' => 'Thanks! We got your message and will call you back the same business day.' ),
+			) );
+			$out['forms'][ $key ] = $form ? $form->id() : 'failed';
+		}
+		$out['recipient'] = $to;
 	}
 
 	$slugs = array_filter( (array) $req->get_param( 'slugs' ) );
