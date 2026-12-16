@@ -76,6 +76,7 @@ css = read(REPO, 'west-ginos', 'assets', 'site.css') + '''
 /* ---- WordPress overrides (wp_build.py) ---- */
 body.wg{background:var(--white)}
 .wg .site img{max-width:100%}
+.ph.s-street img.photo,.ph.s-team img.photo{object-position:50% 12%}
 /* Contact Form 7 inside the design's forms */
 .wpcf7-form-control-wrap{display:block}
 .wpcf7 .hidden-fields-container{display:none}
