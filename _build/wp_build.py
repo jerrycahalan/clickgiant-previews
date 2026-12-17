@@ -76,7 +76,8 @@ css = read(REPO, 'west-ginos', 'assets', 'site.css') + '''
 /* ---- WordPress overrides (wp_build.py) ---- */
 body.wg{background:var(--white)}
 .wg .site img{max-width:100%}
-.ph.s-street img.photo,.ph.s-team img.photo,.ph.s-desk img.photo,.ph img.photo[src*="courthouse-steps"],.ph img.photo[src*="partners-montgomery"]{object-position:50% 10%}
+.ph.s-street img.photo,.ph.s-team img.photo,.ph img.photo[src*="partners-montgomery"]{object-position:50% 10%}
+.ph img.photo[src*="courthouse-steps"]{object-position:50% 32%}
 /* Contact Form 7 inside the design's forms */
 .wpcf7-form-control-wrap{display:block}
 .wpcf7 .hidden-fields-container{display:none}
