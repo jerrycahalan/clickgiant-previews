@@ -96,6 +96,14 @@
   "seo_desc": "At the Law Offices of West & Ginos, LLC, we're proud of the relationships we've built with our clients. Here's what they say about working with..."
  },
  {
+  "slug": "thank-you",
+  "parent": "",
+  "title": "Thank You",
+  "file": "pages/thank-you.html",
+  "seo_title": "Thank You | West & Ginos Law",
+  "seo_desc": "We got your message. Trent, Michael or someone on our team will call you back the same business day. If it's after hours or the weekend, we'll call you..."
+ },
+ {
   "slug": "contact",
   "parent": "",
   "title": "Contact Us",
