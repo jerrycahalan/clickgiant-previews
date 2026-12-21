@@ -231,3 +231,8 @@ Preview base: https://mockups.clickgiant.com/west-ginos/
 - 2026-12-18 (scheduled run, 5th today): No new client messages (latest in 'Re: West & Ginos website' is still Trent's 15:38 UTC acknowledgment, already labeled Claude Handled). No `todo` batches; no `built` pages; nothing built. No draft written.
 - 2026-12-21 (scheduled run): No new client messages (latest in 'Re: West & Ginos website' is still Trent's 2026-12-18 15:38 UTC acknowledgment, already labeled Claude Handled). No `todo` batches; no `built` pages; nothing built. No draft written.
 - 2026-12-18: Trent OK'd the authority sweep. Jerry: Hannah's first job is the sweep, until done, ending with a report for Trent; content plan after. Roadmap doc updated; Hannah email draft rewritten around the sweep (Jerry sends Monday AM). Jerry + Claude to review Google Ads setup for PI leads early week of Dec 21.
+
+## Dec 21, 2026
+- FIXED: old dated blog URLs (/YYYY/MM/DD/slug/) were 404 on live (73% of GSC clicks, incl. #1 stop-and-identify post). Added Redirection regex `^/\d{4}/\d{2}/\d{2}/([^/?]+)/?(\?.*)?$` -> `/blog/$1/` (301). Verified in Chrome.
+- Added `^/(category|tag)/.*$` -> /blog/ and /practice-areas/bankruptcy/ -> / (25 rules total).
+- Content strategy Jan-Mar 2027 written to the project (claude/west-ginos-1-CONTENT-STRATEGY-jan-mar-2027.md): no full town x case grid (50 old pages = 19 clicks); wave 1 = Car Accident Lawyer Litchfield/Nokomis/Hillsboro/Carlinville at /car-accidents/<town>-il/. When each ships, repoint the old /auto-accidents/car-accident-lawyer-<town>-il/ redirect to it.
